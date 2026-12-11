@@ -66,6 +66,7 @@ jobs:
         run: |
           set -euo pipefail
           key_pass="${KEY_PASSWORD:-$KEYSTORE_PASSWORD}"
+          dest_pass="$(openssl rand -hex 16)"
           install -d -m 700 "$RUNNER_TEMP/signing"
           printf '%s' "$KEYSTORE_BASE64" | base64 -d \
             > "$RUNNER_TEMP/signing/release.keystore"
@@ -75,10 +76,10 @@ jobs:
             -srcstorepass "$KEYSTORE_PASSWORD" \
             -srcalias "$KEY_ALIAS" -srckeypass "$key_pass" \
             -destkeystore "$RUNNER_TEMP/signing/release.p12" \
-            -deststoretype PKCS12 -deststorepass "$KEYSTORE_PASSWORD" \
-            -destalias "$KEY_ALIAS" -destkeypass "$KEYSTORE_PASSWORD"
+            -deststoretype PKCS12 -deststorepass "$dest_pass" \
+            -destalias "$KEY_ALIAS" -destkeypass "$dest_pass"
           openssl pkcs12 -in "$RUNNER_TEMP/signing/release.p12" \
-            -nocerts -nodes -passin "pass:$KEYSTORE_PASSWORD" \
+            -nocerts -nodes -passin "pass:$dest_pass" \
             -out "$RUNNER_TEMP/signing/payload.pem"
           chmod 600 "$RUNNER_TEMP/signing/payload.pem"
 
