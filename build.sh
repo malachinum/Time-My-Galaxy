@@ -53,6 +53,9 @@ case "$VARIANT" in
 esac
 
 ARGS=("${KEYSTORE_ARGS[@]}")
+if [ -n "${REPO_URL:-}" ]; then
+  ARGS+=("-PrepoUrl=$REPO_URL")
+fi
 if [ "$(uname -m)" = "aarch64" ] || [ "$(uname -m)" = "arm64" ]; then
   AAPT2="${AAPT2_OVERRIDE:-$HOME/android-sdk-tools/build-tools/aapt2}"
   if [ -x "$AAPT2" ]; then

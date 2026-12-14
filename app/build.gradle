@@ -19,6 +19,11 @@ if (releaseSigningReady) {
 def keystorePass = keystoreProps.getProperty('storePassword',
         keystoreProps.getProperty('password'))
 
+// Repository whose releases serve payloads and app updates. CI passes the
+// build's own repository, so a fork keeps using its own payload channel.
+def repoUrl = findProperty('repoUrl') ?: "https://github.com/MocLG/Time-My-Galaxy"
+repoUrl = repoUrl.replaceAll('/+$', '')
+
 // Short commit for the version line. A source archive without git still builds.
 def gitCommit = "unknown"
 try {
@@ -45,16 +50,15 @@ android {
         applicationId 'dev.lukag.timemygalaxy'
         minSdk 31
         targetSdk 35
-        versionCode 14
-        versionName '1.7.5'
+        versionCode 15
+        versionName '1.7.6'
 
         ndk {
             abiFilters 'arm64-v8a'
         }
 
         buildConfigField "String", "GIT_COMMIT", "\"${gitCommit}\""
-        buildConfigField "String", "REPO_URL",
-                "\"https://github.com/MocLG/Time-My-Galaxy\""
+        buildConfigField "String", "REPO_URL", "\"${repoUrl}\""
     }
 
     buildFeatures {

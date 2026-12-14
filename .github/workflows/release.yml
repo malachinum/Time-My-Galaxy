@@ -70,6 +70,8 @@ jobs:
           chmod 600 "$HOME/.android/release-keystore.properties"
 
       - name: Build release APK
+        env:
+          REPO_URL: https://github.com/${{ github.repository }}
         run: ./build.sh release
 
       - name: Prepare release asset

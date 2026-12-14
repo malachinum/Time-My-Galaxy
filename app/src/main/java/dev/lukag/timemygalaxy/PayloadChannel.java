@@ -62,7 +62,7 @@ final class PayloadChannel {
     }
 
     static final String BASE =
-            "https://github.com/MocLG/Time-My-Galaxy/releases/download/payloads/";
+            BuildConfig.REPO_URL + "/releases/download/payloads/";
 
     private static final int MANIFEST_TIMEOUT_MS = 4000;
     private static final int ZIP_CONNECT_TIMEOUT_MS = 8000;
