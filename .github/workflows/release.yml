@@ -68,6 +68,12 @@ jobs:
             "$KEYSTORE_PASSWORD" "$key_pass" \
             > "$HOME/.android/release-keystore.properties"
           chmod 600 "$HOME/.android/release-keystore.properties"
+          # Payload bundles are signed with this same key, so the cert the app
+          # pins for them must come from this keystore, not the upstream one.
+          keytool -exportcert -rfc -alias "$KEY_ALIAS" \
+            -keystore "$HOME/.android/release.keystore" \
+            -storepass "$KEYSTORE_PASSWORD" \
+            > app/src/main/res/raw/payload_signing.pem
 
       - name: Build release APK
         env:
